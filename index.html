@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Caisse Supermarché</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .caisse {
+            max-width: 400px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🛒 Caisse Supermarché</h1>
+
+<div class="caisse">
+    <input type="text" id="nom" placeholder="Nom du produit">
+    <input type="number" id="prix" placeholder="Prix (€)">
+    <button onclick="ajouterProduit()">Ajouter au panier</button>
+
+    <ul id="panier"></ul>
+
+    <div class="total">Total : <span id="total">0</span> €</div>
+
+    <input type="number" id="paiement" placeholder="Argent donné (€)">
+    <button onclick="payer()">Payer</button>
+
+    <div id="monnaie"></div>
+</div>
+
+<script>
+    let total = 0;
+
+    function ajouterProduit() {
+        const nom = document.getElementById("nom").value;
+        const prix = parseFloat(document.getElementById("prix").value);
+
+        if (nom === "" || isNaN(prix)) {
+            alert("Entrez un produit et un prix");
+            return;
+        }
+
+        const panier = document.getElementById("panier");
+        const li = document.createElement("li");
+        li.textContent = nom + " - " + prix + " €";
+        panier.appendChild(li);
+
+        total += prix;
+        document.getElementById("total").textContent = total.toFixed(2);
+
+        document.getElementById("nom").value = "";
+        document.getElementById("prix").value = "";
+    }
+
+    function payer() {
+        const paiement = parseFloat(document.getElementById("paiement").value);
+
+        if (isNaN(paiement) || paiement < total) {
+            document.getElementById("monnaie").textContent =
+                "❌ Paiement insuffisant";
+            return;
+        }
+
+        const monnaie = paiement - total;
+        document.getElementById("monnaie").textContent =
+            "✅ Monnaie à rendre : " + monnaie.toFixed(2) + " €";
+    }
+</script>
+
+</body>
+</html>
